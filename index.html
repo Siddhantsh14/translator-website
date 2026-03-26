@@ -7,12 +7,19 @@
   <style>
     body {font-family: Arial, sans-serif; margin:0; background:#0f172a; color:white;}
     header {background:#1e293b; padding:15px; text-align:center;}
-    nav a {margin:0 10px; color:white; text-decoration:none;}
-    .container {max-width:900px; margin:auto; padding:20px;}
-    .card {background:#1e293b; padding:20px; border-radius:10px; margin-top:20px;}
-    textarea, select, button {width:100%; padding:10px; margin-top:10px; border-radius:8px; border:none;}
-    button {background:#22c55e; color:white; cursor:pointer;}
-    footer {text-align:center; padding:10px; background:#1e293b; margin-top:20px;}
+    nav a {margin:0 15px; color:white; text-decoration:none; font-weight:bold;}
+    .container {max-width:1000px; margin:auto; padding:20px;}
+    .card {background:#1e293b; padding:20px; border-radius:12px; margin-top:20px; box-shadow:0 4px 10px rgba(0,0,0,0.3);} 
+    textarea, select, button {width:100%; padding:12px; margin-top:10px; border-radius:8px; border:none; font-size:14px;}
+    button {background:#22c55e; color:white; cursor:pointer; font-weight:bold;}
+    button:hover {background:#16a34a;}
+    .btn-secondary {background:#3b82f6;}
+    .btn-secondary:hover {background:#2563eb;}
+    h2 {margin-bottom:10px;}
+    .blog-post {margin-top:15px;}
+    .row {display:flex; gap:10px;}
+    footer {text-align:center; padding:15px; background:#1e293b; margin-top:30px;}
+    .status {margin-top:10px; color:#facc15;}
   </style>
 </head>
 <body>
@@ -22,52 +29,108 @@
   <nav>
     <a href="#">Home</a>
     <a href="#about">About</a>
+    <a href="#blog">Blog</a>
+    <a href="#privacy">Privacy</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <div class="container">
+
+  <!-- TOOL -->
   <div class="card">
     <h2>Translate Text</h2>
-    <select id="from">
-      <option value="en">English</option>
-      <option value="hi">Hindi</option>
-      <option value="fr">French</option>
-      <option value="es">Spanish</option>
-    </select>
+    
+    <div class="row">
+      <select id="from">
+  <option value="en">English</option>
+  <option value="hi">Hindi</option>
+  <option value="fr">French</option>
+  <option value="es">Spanish</option>
+  <option value="de">German</option>
+  <option value="it">Italian</option>
+  <option value="ru">Russian</option>
+  <option value="ja">Japanese</option>
+  <option value="zh">Chinese</option>
+  <option value="ar">Arabic</option>
+  <option value="pt">Portuguese</option>
+  <option value="ko">Korean</option>
+</select>
 
-    <select id="to">
-      <option value="hi">Hindi</option>
-      <option value="en">English</option>
-      <option value="fr">French</option>
-      <option value="es">Spanish</option>
-    </select>
+      <button class="btn-secondary" onclick="swapLanguages()">⇄</button>
 
+      <select id="to">
+  <option value="hi">Hindi</option>
+  <option value="en">English</option>
+  <option value="fr">French</option>
+  <option value="es">Spanish</option>
+  <option value="de">German</option>
+  <option value="it">Italian</option>
+  <option value="ru">Russian</option>
+  <option value="ja">Japanese</option>
+  <option value="zh">Chinese</option>
+  <option value="ar">Arabic</option>
+  <option value="pt">Portuguese</option>
+  <option value="ko">Korean</option>
+</select>
     <textarea id="input" placeholder="Enter text..."></textarea>
+
     <button onclick="translateText()">Translate</button>
+
+    <div class="status" id="status"></div>
+
     <textarea id="output" placeholder="Result..." readonly></textarea>
+
+    <button class="btn-secondary" onclick="copyText()">Copy Result</button>
   </div>
 
+  <!-- ABOUT -->
   <div class="card" id="about">
     <h2>About</h2>
-    <p>This is a free online translator tool that helps you convert text between multiple languages instantly. It is fast, simple, and easy to use.</p>
+    <p>This is a free online translator tool designed to help users quickly convert text between multiple languages. It is simple, fast, and useful for students and everyday use.</p>
   </div>
 
+  <!-- BLOG -->
+  <div class="card" id="blog">
+    <h2>Blog</h2>
+
+    <div class="blog-post">
+      <h3>How to Translate English to Hindi Easily</h3>
+      <p>Translating English to Hindi has become very simple with online tools. Enter your text, choose languages, and get instant results. Keep sentences short and clear for better accuracy. Always review translations to avoid mistakes and improve understanding.</p>
+    </div>
+
+    <div class="blog-post">
+      <h3>Best Free Translation Tools in 2026</h3>
+      <p>Free translation tools are widely available and easy to use. They allow quick translation without downloads. Some focus on speed, others on accuracy. Choose tools that are simple, fast, and reliable for the best experience.</p>
+    </div>
+
+    <div class="blog-post">
+      <h3>Common Translation Mistakes</h3>
+      <p>Common mistakes include long sentences, ignoring context, and not checking results. Keep sentences short, review outputs, and avoid word-by-word translation to improve accuracy.</p>
+    </div>
+
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="card" id="privacy">
+    <h2>Privacy Policy</h2>
+    <p>
+This website does not collect or store personal user data. We may use third-party services for translation, which may process your input temporarily to provide results.
+<br><br>
+In the future, this site may display advertisements. These ads may use cookies to improve user experience.
+<br><br>
+By using this website, you agree to this privacy policy.
+</p>
+  <!-- CONTACT -->
   <div class="card" id="contact">
     <h2>Contact</h2>
     <p>Email: siddhantsh142007@gmail.com</p>
   </div>
 
-  <div class="card">
-    <h2>Blog</h2>
-    <p>• Best ways to translate languages quickly</p>
-    <p>• Tips to improve English vocabulary</p>
-    <p>• Common translation mistakes</p>
-  </div>
 </div>
 
 <footer>
-  <p>© 2026 Smart Translator | Privacy Policy</p>
+  <p>© 2026 Smart Translator</p>
 </footer>
 
 <script>
@@ -75,11 +138,34 @@ async function translateText() {
   const input = document.getElementById("input").value;
   const from = document.getElementById("from").value;
   const to = document.getElementById("to").value;
+  const status = document.getElementById("status");
 
-  const res = await fetch(`https://api.mymemory.translated.net/get?q=${input}&langpair=${from}|${to}`);
-  const data = await res.json();
+  if (!input) return;
 
-  document.getElementById("output").value = data.responseData.translatedText;
+  status.innerText = "Translating...";
+
+  try {
+    const res = await fetch(`https://api.mymemory.translated.net/get?q=${input}&langpair=${from}|${to}`);
+    const data = await res.json();
+    document.getElementById("output").value = data.responseData.translatedText;
+    status.innerText = "Done ✅";
+  } catch (err) {
+    status.innerText = "Error ❌";
+  }
+}
+
+function swapLanguages() {
+  const from = document.getElementById("from");
+  const to = document.getElementById("to");
+  let temp = from.value;
+  from.value = to.value;
+  to.value = temp;
+}
+
+function copyText() {
+  const output = document.getElementById("output");
+  output.select();
+  document.execCommand("copy");
 }
 </script>
 
